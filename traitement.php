@@ -40,7 +40,7 @@ if (empty($erreurs)) {
 		"age" => $age, 
 		"email" => $email ,
 		"classe" => $classe,
-		"stage_statut" => $statutStage
+		"statut_stage" => $statutStage
 	]); 
 } 
 
