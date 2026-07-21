@@ -86,5 +86,5 @@ $etudiants = $requete->fetchAll(PDO::FETCH_ASSOC);
 </body>
 </html>
 
-<script src="../assets/js/liste.js"></script>
-<script src="../assets/js/recherche.js"></script>
+<script src="../public/assets/js/liste.js"></script>
+<script src="../public/assets/js/recherche.js"></script>
