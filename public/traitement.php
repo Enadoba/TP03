@@ -27,7 +27,7 @@ if (empty($email) || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 if (empty($erreurs)) { 
 	
-	require_once "connexion.php"; 
+	require_once "../config/connexion.php"; 
 
 	$sql = "INSERT INTO etudiant (nom, prenom, age, email, classe, statut_stage) 
 		VALUES (:nom, :prenom, :age, :email, :classe, :statut_stage)"; 
@@ -93,7 +93,7 @@ if (is_numeric($age) && $age > 65) {
 			<?php } ?>
 		<ul>
 
-		<p><a href="index.php">Retour au formulaire</a></p>
+		<p><a href="../views/index.php">Retour au formulaire</a></p>
 
 	<?php } else { ?>
 
@@ -106,8 +106,8 @@ if (is_numeric($age) && $age > 65) {
 		<p>Classe : <?php echo htmlspecialchars($classe); ?></p>
 		<p>Statut Stage : <?php echo htmlspecialchars($statutStage); ?></p>
 		
-		<p><a href="liste.php">Voir les étudiants enregistrés</a></p>
-		<p><a href="index.php">Retour au formulaire</a></p>
+		<p><a href="../views/liste.php">Voir les étudiants enregistrés</a></p>
+		<p><a href="../views/index.php">Retour au formulaire</a></p>
 
 	<?php } ?>
 </body>

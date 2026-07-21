@@ -1,6 +1,6 @@
 <?php 
 
-require_once "connexion.php"; 
+require_once "../config/connexion.php"; 
 
 $sql = "SELECT id, nom, prenom, age, email, classe, statut_stage, date_creation
 	FROM etudiant 
@@ -23,6 +23,15 @@ $etudiants = $requete->fetchAll(PDO::FETCH_ASSOC);
 
 	<p><a href="index.php">Ajouter un étudiant</a></p>
 
+	<input 
+		type="search" 
+		id="rechercheAjax" 
+		placeholder="Recherche instantanée"
+	>
+
+	<div id="resultatsAjax"></div>
+
+
 	<table border="1" cellpadding="8">
 		<tr>
 			<th>ID</th>
@@ -35,7 +44,7 @@ $etudiants = $requete->fetchAll(PDO::FETCH_ASSOC);
 			<th>Date création</th>
 		</tr>
 
-		<form method="GET" action="recherche.php">
+		<form method="GET" action="../public/recherche.php">
 			<label for="q">Rechercher :</label>
 
 			<input
@@ -72,12 +81,10 @@ $etudiants = $requete->fetchAll(PDO::FETCH_ASSOC);
 
 	</table>
 
-
-
 	<div id="message"></div>
 
 </body>
 </html>
 
-<script src="assets/js/liste.js"></script>
-
+<script src="../assets/js/liste.js"></script>
+<script src="../assets/js/recherche.js"></script>

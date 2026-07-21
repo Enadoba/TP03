@@ -1,6 +1,6 @@
 <?php
 
-require_once "connexion.php";
+require_once "../config/connexion.php";
 
 echo "Connexion réussie à PostgreSQL.";
 

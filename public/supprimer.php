@@ -2,7 +2,7 @@
 
 header("Content-Type: application/json; charset=utf-8");
 
-require_once "connexion.php";
+require_once "../config/connexion.php";
 
 $id = filter_input(
 	INPUT_POST,

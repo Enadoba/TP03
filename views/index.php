@@ -8,7 +8,7 @@
 
 	<h1>Inscription étudiant</h1>
 
-	<form method="POST" action="traitement.php">
+	<form method="POST" action="../public/traitement.php">
 		<p><a href="liste.php"> Voir la liste des étudiants</a></p>
 		
 		<label>Nom :</label>

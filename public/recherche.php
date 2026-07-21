@@ -1,33 +1,33 @@
 <?php
 
-require_once "connexion.php"; 
+require_once "../config/connexion.php";
 
-$recherche = trim($_GET["q"] ?? ""); 
+$recherche = trim($_GET["q"] ?? "");
 
-$resultats = []; 
+$resultats = [];
 
-if ($recherche !== "") { 
-	$sql = " 
+if ($recherche !== "") {
+	$sql = "
 		SELECT id, nom, prenom, classe, statut_stage, email
-		FROM etudiant 
-		WHERE nom ILIKE :recherche 
-			OR prenom ILIKE :recherche 
-			OR classe ILIKE :recherche 
-		ORDER BY nom, prenom 
+		FROM etudiant
+		WHERE nom ILIKE :recherche
+			OR prenom ILIKE :recherche
+			OR classe ILIKE :recherche
+		ORDER BY nom, prenom
 		";
-	
-		$requete = $pdo->prepare($sql); 
-	
-		$requete->execute([ 
-			"recherche" => "%" . $recherche . "%" 
-		]); 
 
-		$resultats = $requete->fetchAll(PDO::FETCH_ASSOC); 
-} 
+		$requete = $pdo->prepare($sql);
+
+		$requete->execute([
+			"recherche" => "%" . $recherche . "%"
+		]);
+
+		$resultats = $requete->fetchAll(PDO::FETCH_ASSOC);
+}
 ?>
 
 <?php if (!empty($resultats)) { ?>
-	<p><a href="liste.php">Retour</a></p>
+	<p><a href="../views/liste.php">Retour</a></p>
 
     	<table border="1" cellpadding="8">
         <tr>
